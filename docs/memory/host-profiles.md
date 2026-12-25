@@ -13,10 +13,10 @@ mem-constant ships five host profiles. Each profile is a small YAML overlay. App
 The spine URL is parameterized:
 
 ```text
-${MEMCONST_SPINE_URL:-http://potato:8771}
+${MEMCONST_SPINE_URL:-http://potato:8772}
 ```
 
-Set `MEMCONST_SPINE_URL` when the default host or port is wrong for the current network. Wave 1 does not start a listener on 8771.
+Set `MEMCONST_SPINE_URL` when the default host or port is wrong for the current network. The hub default is `8772`. Course stays on `8771`.
 
 ## Commands
 

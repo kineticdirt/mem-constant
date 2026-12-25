@@ -234,7 +234,7 @@ def _make_server(host: str, port: int, state: HubState) -> ThreadingHTTPServer:
 
 def serve(
     db_path: Path,
-    port: int = 8771,
+    port: int = 8772,
     bind_tailnet: bool = True,
     token: str | None = None,
 ) -> None:
@@ -266,7 +266,7 @@ def serve(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mem-constant-hub")
     parser.add_argument("--db", default=str(Path.home() / ".local" / "share" / "memconst" / "hub.sqlite3"))
-    parser.add_argument("--port", type=int, default=8771)
+    parser.add_argument("--port", type=int, default=8772)
     parser.add_argument("--bind-tailnet", action="store_true", default=True)
     parser.add_argument("--no-bind-tailnet", action="store_false", dest="bind_tailnet")
     ns = parser.parse_args(argv)

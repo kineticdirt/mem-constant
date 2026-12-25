@@ -7,7 +7,7 @@ Type=simple
 WorkingDirectory=%h/homelab/mem-constant
 Environment=PYTHONPATH=%h/homelab/mem-constant/src
 EnvironmentFile=%h/.config/memconst/hub.env
-ExecStart=/usr/bin/python3 -m mem_constant.hub.server --port 8771 --bind-tailnet --db %h/.local/share/memconst/hub.sqlite3
+ExecStart=/usr/bin/python3 -m mem_constant.hub.server --port 8772 --bind-tailnet --db %h/.local/share/memconst/hub.sqlite3
 Restart=on-failure
 RestartSec=5
 

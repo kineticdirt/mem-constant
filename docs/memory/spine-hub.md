@@ -14,4 +14,4 @@ Transports:
 - `local_spool`: offline SQLite outbox with `(id, revision)` replay
 - `infranet_overlay`: stdlib seam. Live I2P SAM client code is not in this repo. The live I2P client stays optional. Tests use `MockSAMBroker`.
 
-Default documented port is `8771`. If another live service already holds that port, do not stop it.
+Default documented port is `8772`. Course stays on `8771`. Do not stop that live service.

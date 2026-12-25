@@ -28,7 +28,7 @@ def test_five_profiles_present() -> None:
 def test_profile_text_expands_default_spine_url(monkeypatch) -> None:
     monkeypatch.delenv("MEMCONST_SPINE_URL", raising=False)
     text = load_profile_text("potato-spine")
-    assert "http://potato:8771" in text
+    assert "http://potato:8772" in text
     assert "potato-spine" in text
 
 

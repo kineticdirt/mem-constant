@@ -8,7 +8,7 @@ host:
   os: windows
 
 spine:
-  url: ${MEMCONST_SPINE_URL:-http://potato:8771}
+  url: ${MEMCONST_SPINE_URL:-http://potato:8772}
 
 carryover:
   max_chars: 8000

@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 
 def spine_url() -> str:
-    return os.environ.get("MEMCONST_SPINE_URL", "http://potato:8771").rstrip("/")
+    return os.environ.get("MEMCONST_SPINE_URL", "http://potato:8772").rstrip("/")
 
 
 def auth_token() -> str:
