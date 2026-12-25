@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "source": "knowledge/writing/FORBIDDEN_AI_TELLS.md (seed subset; package SoT for mem-constant lint)",
+  "note": "Prose anti-slop only. Not code deslop / ponytail / complexity-check.",
+  "banned_phrases": [
+    {
+      "id": "throat_clear_heres_the_thing",
+      "phrase": "here's the thing"
+    },
+    {
+      "id": "throat_clear_let_me_be_clear",
+      "phrase": "let me be clear"
+    },
+    {
+      "id": "throat_clear_the_truth_is",
+      "phrase": "the truth is"
+    },
+    {
+      "id": "throat_clear_fast_paced",
+      "phrase": "in today's fast-paced"
+    },
+    {
+      "id": "throat_clear_we_need_to_talk",
+      "phrase": "we need to talk about"
+    },
+    {
+      "id": "self_clap_and_that_matters",
+      "phrase": "and that matters"
+    },
+    {
+      "id": "self_clap_everyone_misses",
+      "phrase": "that's the part everyone misses"
+    },
+    {
+      "id": "self_clap_exactly_the_point",
+      "phrase": "which is exactly the point"
+    },
+    {
+      "id": "closer_in_conclusion",
+      "phrase": "in conclusion"
+    },
+    {
+      "id": "closer_at_the_end_of_the_day",
+      "phrase": "at the end of the day"
+    },
+    {
+      "id": "closer_in_short",
+      "phrase": "in short,"
+    },
+    {
+      "id": "sycophancy_great_question",
+      "phrase": "great question"
+    },
+    {
+      "id": "sycophancy_happy_to_help",
+      "phrase": "i'd be happy to help"
+    },
+    {
+      "id": "sycophancy_absolutely",
+      "phrase": "absolutely!"
+    },
+    {
+      "id": "hedge_worth_noting",
+      "phrase": "it's worth noting"
+    },
+    {
+      "id": "hedge_important_to_note",
+      "phrase": "it is important to note"
+    },
+    {
+      "id": "hedge_important_to_note_contraction",
+      "phrase": "it's important to note"
+    },
+    {
+      "id": "filler_dive_into",
+      "phrase": "dive into"
+    },
+    {
+      "id": "filler_delve_into",
+      "phrase": "delve into"
+    },
+    {
+      "id": "filler_no_fluff",
+      "phrase": "no fluff"
+    },
+    {
+      "id": "vague_vital_role",
+      "phrase": "plays a vital role"
+    },
+    {
+      "id": "vague_watershed",
+      "phrase": "watershed moment"
+    },
+    {
+      "id": "lets_dive_in",
+      "phrase": "let's dive in"
+    }
+  ],
+  "banned_words": [
+    {
+      "id": "marketing_delve",
+      "word": "delve"
+    },
+    {
+      "id": "marketing_tapestry",
+      "word": "tapestry"
+    },
+    {
+      "id": "marketing_testament",
+      "word": "testament"
+    },
+    {
+      "id": "marketing_multifaceted",
+      "word": "multifaceted"
+    },
+    {
+      "id": "marketing_seamless",
+      "word": "seamless"
+    },
+    {
+      "id": "marketing_cutting_edge",
+      "word": "cutting-edge"
+    },
+    {
+      "id": "marketing_paradigm",
+      "word": "paradigm"
+    },
+    {
+      "id": "marketing_leverage",
+      "word": "leverage"
+    },
+    {
+      "id": "marketing_unlock",
+      "word": "unlock"
+    },
+    {
+      "id": "marketing_revolutionize",
+      "word": "revolutionize"
+    }
+  ],
+  "regex_rules": [
+    {
+      "id": "antithesis_thats_not_x_thats_y",
+      "pattern": "\\b(?:that'?s|it'?s)\\s+not\\s+[^.]{1,80}[.!?]?\\s+(?:that'?s|it'?s)\\s+",
+      "flags": "i"
+    },
+    {
+      "id": "antithesis_not_just_x_but_y",
+      "pattern": "\\bnot\\s+just\\s+[^,]{1,60},\\s*but\\s+",
+      "flags": "i"
+    },
+    {
+      "id": "antithesis_its_not_x_its_y",
+      "pattern": "\\bit'?s\\s+not\\s+[^,]{1,60},\\s*it'?s\\s+",
+      "flags": "i"
+    },
+    {
+      "id": "fragment_drama_and_honestly",
+      "pattern": "\\band\\s+honestly\\?\\s+",
+      "flags": "i"
+    }
+  ],
+  "limits": {
+    "em_dash_max": 4,
+    "em_dash_rule_id": "em_dash_cap"
+  }
+}

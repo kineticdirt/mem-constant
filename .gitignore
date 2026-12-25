@@ -1,0 +1,22 @@
+# mem-constant local host overlay
+mem-constant.local.yaml
+
+# session carryover runtime
+.mem-constant/last-session.md
+.mem-constant/.hook-buffer.jsonl
+.mem-constant/metrics.jsonl
+.mem-constant/.digest-state.json
+
+# macOS AppleDouble files from tar copy
+._*
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.venv/

@@ -1,0 +1,20 @@
+{
+  "names": {
+    "mem-constant": "memory harness add-on; spellings include memconstant and mem constant",
+    "MemPalace": "durable archive of facts and decisions",
+    "Laya": "non-generative typed decision model; MLX port is the Apple Silicon build of this contract",
+    "ponytail": "separate efficiency craft for shorter code, not the memory graph",
+    "other": "none of the named options"
+  },
+  "actions": {
+    "ledger_append": "wrote an intent or result line for other agents",
+    "carryover_write": "saved session carryover for the next chat",
+    "test_run": "wrote or ran a test and recorded the result",
+    "other": "none of the named actions"
+  },
+  "methods": {
+    "test-design-refine-test": "write cases and expected results, then design, then refine the cases, then run them",
+    "why-then-prevention": "after a failure, record why it happened, then leave a prevention",
+    "other": "none of the named methods"
+  }
+}

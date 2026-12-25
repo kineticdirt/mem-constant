@@ -1,0 +1,18 @@
+# Host profile: cursor-cloud
+# Cloud agent host. Local yaml stays gitignored.
+
+host:
+  id: cursor-cloud
+  label: cursor-cloud
+  role: cloud
+  os: linux
+
+spine:
+  url: ${MEMCONST_SPINE_URL:-http://potato:8771}
+
+carryover:
+  max_chars: 8000
+  max_messages: 24
+
+lint:
+  enabled: true

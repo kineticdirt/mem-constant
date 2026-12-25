@@ -1,0 +1,4 @@
+{
+  "install": "python3 -m pip install --no-build-isolation --no-deps -e .",
+  "terminals": []
+}

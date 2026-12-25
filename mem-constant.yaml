@@ -1,0 +1,49 @@
+# mem-constant project memory policy (YAML)
+# Canonical standalone repo defaults.
+
+version: 1
+package_version: "0.4.0"
+
+routing:
+  mempalace_min_confidence: 0.75
+  quarantine_max_confidence: 0.45
+
+boundaries:
+  sync_triggers:
+    - new_chat
+    - new_agent
+    - end_milestone
+
+pruning:
+  mode: balanced
+  cadence: daily
+  max_items_per_run: 40
+  save_gate_min_confidence: 0.55
+  quarantine_days: 14
+
+recontextualization:
+  on_goal_change: true
+  goal_change_threshold: 0.20
+  cadence: weekly
+
+ops_discipline:
+  enabled: true
+  require_prevention_on_close: true
+  project_pointer: .mem-constant/ops-discipline.md
+
+carryover:
+  max_chars: 8000
+  max_messages: 24
+
+lint:
+  enabled: true
+  catalogue: knowledge/writing/FORBIDDEN_AI_TELLS.md
+
+adapters:
+  default_hosts:
+    - cursor
+    - claude-code
+    - vscode
+    - gemini
+    - codex
+    - hermes
