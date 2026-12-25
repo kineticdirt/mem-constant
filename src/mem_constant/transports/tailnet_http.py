@@ -15,11 +15,19 @@ def spine_url() -> str:
 
 
 def auth_token() -> str:
-    return os.environ.get("MEMCONST_AUTH_TOKEN", "")
+    env = os.environ.get("MEMCONST_AUTH_TOKEN", "").strip()
+    if env:
+        return env
+    path = os.path.expanduser("~/.config/memconst/auth.token")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read().strip()
+    except OSError:
+        return ""
 
 
 class TailnetHTTPTransport:
-    """GET/PUT JSON against the hub. Token comes from the environment only."""
+    """GET/PUT JSON against the hub. Token comes from env or the mode-600 token file."""
 
     def __init__(self, base_url: str | None = None, token: str | None = None) -> None:
         self._base = (base_url or spine_url()).rstrip("/")

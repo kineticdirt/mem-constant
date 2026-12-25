@@ -16,6 +16,8 @@ from mem_constant.lint import hits_to_json, lint_enabled, lint_text
 from mem_constant.coordination.claims import normalize_claim
 from mem_constant.coordination.handoff import validate_handoff
 from mem_constant.coordination.ledger import render_ledger
+from mem_constant.inject import DEFAULT_BUDGET, assemble_inject
+from mem_constant.laya_http import LayaHTTPClient
 from mem_constant.profiles import apply_profile, list_profiles, load_profile_text
 from mem_constant.transports.local_spool import LocalSpoolTransport
 from mem_constant.transports.tailnet_http import TailnetHTTPTransport
@@ -532,6 +534,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_lr = ledger_sub.add_parser("render", help="Print claims and handoffs from the hub.")
     p_lr.set_defaults(func=cmd_ledger_render)
 
+    p_inj = sub.add_parser("inject", help="Print a budgeted standing-goals and hub inject pack.")
+    p_inj.add_argument("--budget", type=int, default=DEFAULT_BUDGET)
+    p_inj.add_argument("--path", default=".", dest="inject_base")
+    p_inj.set_defaults(func=cmd_inject)
+
+    p_laya = sub.add_parser("laya", help="Call the Laya HTTP endpoint or skip if unreachable.")
+    p_laya.add_argument("note", nargs="?", default="")
+    p_laya.set_defaults(func=cmd_laya)
+
+    p_claim_list = sub.add_parser("claims", help="List claims from the spine hub.")
+    p_claim_list.set_defaults(func=cmd_claims)
+
     return p
 
 
@@ -587,6 +601,33 @@ def cmd_handoff(ns: argparse.Namespace) -> int:
     hub = TailnetHTTPTransport()
     try:
         result = hub.request("POST", "/handoffs", body=raw)
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False))
+    return 0
+
+
+def cmd_inject(ns: argparse.Namespace) -> int:
+    root = Path(ns.inject_base).resolve()
+    text = assemble_inject(root, budget=int(ns.budget))
+    sys.stdout.write(text)
+    if text and not text.endswith("\n"):
+        sys.stdout.write("\n")
+    return 0
+
+
+def cmd_laya(ns: argparse.Namespace) -> int:
+    client = LayaHTTPClient()
+    result = client.decide(ns.note or "")
+    print(json.dumps(result, ensure_ascii=False))
+    return 0
+
+
+def cmd_claims(_ns: argparse.Namespace) -> int:
+    hub = TailnetHTTPTransport()
+    try:
+        result = hub.request("GET", "/claims")
     except Exception as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
