@@ -11,6 +11,11 @@ mem-constant.local.yaml
 ._*
 .DS_Store
 
+# hub runtime
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
 # Python
 __pycache__/
 *.py[cod]

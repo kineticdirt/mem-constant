@@ -13,7 +13,12 @@ from mem_constant import __version__
 from mem_constant.carryover import ensure_carryover_scaffold, find_project_root, last_session_file
 from mem_constant.init_scaffold import run_init
 from mem_constant.lint import hits_to_json, lint_enabled, lint_text
+from mem_constant.coordination.claims import normalize_claim
+from mem_constant.coordination.handoff import validate_handoff
+from mem_constant.coordination.ledger import render_ledger
 from mem_constant.profiles import apply_profile, list_profiles, load_profile_text
+from mem_constant.transports.local_spool import LocalSpoolTransport
+from mem_constant.transports.tailnet_http import TailnetHTTPTransport
 
 
 def _resolve_init_target(ns: argparse.Namespace) -> tuple[Path, str | None]:
@@ -508,7 +513,97 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_cob.set_defaults(func=cmd_carryover_bootstrap)
 
+    p_sync = sub.add_parser("sync", help="Replay the local spool to the spine hub.")
+    p_sync.set_defaults(func=cmd_sync)
+
+    p_claim = sub.add_parser("claim", help="Publish a claim/v1 lease to the spine hub.")
+    p_claim.add_argument("--id", required=True)
+    p_claim.add_argument("--holder", required=True)
+    p_claim.add_argument("--scope", required=True)
+    p_claim.add_argument("--ttl-sec", type=int, default=3600)
+    p_claim.set_defaults(func=cmd_claim)
+
+    p_handoff = sub.add_parser("handoff", help="Publish a handoff/v1 record to the spine hub.")
+    p_handoff.add_argument("file", help="JSON file with the handoff/v1 record.")
+    p_handoff.set_defaults(func=cmd_handoff)
+
+    p_ledger = sub.add_parser("ledger", help="Render a bounded AI_GROUPCHAT view.")
+    ledger_sub = p_ledger.add_subparsers(dest="ledger_cmd", required=True)
+    p_lr = ledger_sub.add_parser("render", help="Print claims and handoffs from the hub.")
+    p_lr.set_defaults(func=cmd_ledger_render)
+
     return p
+
+
+def cmd_sync(_ns: argparse.Namespace) -> int:
+    spool = LocalSpoolTransport()
+    hub = TailnetHTTPTransport()
+    pending = spool.pending()
+    if not pending:
+        print("sync: spool empty")
+        return 0
+    health = hub.health()
+    if not health.get("ok"):
+        print("sync: spine unreachable; spool kept", file=sys.stderr)
+        return 1
+    for key, revision, payload in pending:
+        hub.put(key, {"revision": revision, "payload": payload})
+        print(f"synced {key}@{revision}")
+    return 0
+
+
+def cmd_claim(ns: argparse.Namespace) -> int:
+    try:
+        claim = normalize_claim(
+            {
+                "id": ns.id,
+                "holder": ns.holder,
+                "scope": ns.scope,
+                "ttl_sec": ns.ttl_sec,
+            }
+        )
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    hub = TailnetHTTPTransport()
+    try:
+        result = hub.request("POST", "/claims", body=claim)
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False))
+    return 0
+
+
+def cmd_handoff(ns: argparse.Namespace) -> int:
+    path = Path(ns.file)
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise ValueError("handoff file must contain a JSON object")
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    hub = TailnetHTTPTransport()
+    try:
+        result = hub.request("POST", "/handoffs", body=raw)
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False))
+    return 0
+
+
+def cmd_ledger_render(_ns: argparse.Namespace) -> int:
+    hub = TailnetHTTPTransport()
+    try:
+        claims = hub.request("GET", "/claims").get("items") or []
+        handoffs = hub.request("GET", "/handoffs").get("items") or []
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    sys.stdout.write(render_ledger(claims, handoffs))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
